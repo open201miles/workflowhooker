@@ -51,5 +51,5 @@ def test_manifest_validity():
     # (Ticket T-20260830-168423367, Entscheid D-20260906-005/E02).
     source = data.get("source_of_truth", {})
     assert source.get("type") == "git-repository"
-    assert source.get("repository") == "https://github.com/ellmos-ai/workflowhooker"
+    assert source.get("repository") == "https://github.com/open201miles/workflowhooker"
     assert data.get("repo_aliases") == ["ellmos-ai/workflowhooker-provenance"]
