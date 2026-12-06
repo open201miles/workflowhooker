@@ -196,7 +196,7 @@ is spent) it only shows the residue to you and never loops. A denied edit carrie
 Claude sees. Both need no lock file with the starter configuration.
 
 ```
-/plugin marketplace add ellmos-ai/ellmos-plugins
+/plugin marketplace add open201miles/201miles-plugins
 /plugin install workflowhooker@ellmos
 ```
 
@@ -243,7 +243,7 @@ See [SECURITY.md](SECURITY.md) for private vulnerability reporting and
 
 ## Related projects
 
-- [COMA](https://github.com/ellmos-ai/coma): Local, file-based agent-job coordination and process startup/status; complements WorkflowHooker's lifecycle checks.
+- [COMA](https://github.com/open201miles/coma): Local, file-based agent-job coordination and process startup/status; complements WorkflowHooker's lifecycle checks.
 
 ## License
 

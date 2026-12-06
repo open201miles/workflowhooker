@@ -13,7 +13,7 @@ license-files = ["LICENSE"]
 authors = [{ name = "ellmos-ai contributors" }]
 keywords = ["workflow", "llm-agent", "hook", "local-first"]
 dependencies = [
-    "hook-master @ git+https://github.com/ellmos-ai/hook-master.git@b9e15ecc3201492ba3fa2abab4cbed50bf7afba0",
+    "hook-master @ git+https://github.com/open201miles/hook-master.git@b9e15ecc3201492ba3fa2abab4cbed50bf7afba0",
 ]
 
 [project.optional-dependencies]

@@ -28,4 +28,4 @@ Local-first workflow checks for coding-agent lifecycle hooks.
 
 ## Related projects
 
-- [COMA](https://github.com/ellmos-ai/coma): Local, file-based agent-job coordination and process startup/status; complements WorkflowHooker's lifecycle checks.
+- [COMA](https://github.com/open201miles/coma): Local, file-based agent-job coordination and process startup/status; complements WorkflowHooker's lifecycle checks.

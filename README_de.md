@@ -166,7 +166,7 @@ offenen Punkte stehen damit im Kontext des Modells, und es arbeitet eine Runde n
 trägt `permissionDecisionReason`, den Claude sieht. Beides braucht mit der Startkonfiguration keine Lockdatei.
 
 ```
-/plugin marketplace add ellmos-ai/ellmos-plugins
+/plugin marketplace add open201miles/201miles-plugins
 /plugin install workflowhooker@ellmos
 ```
 
@@ -214,7 +214,7 @@ erzeugen.
 
 ## Verwandte Projekte
 
-- [COMA](https://github.com/ellmos-ai/coma): Lokale dateibasierte Jobkoordination und Prozessstart/-status für Agenten; ergänzt WorkflowHookers Lebenszyklusprüfungen.
+- [COMA](https://github.com/open201miles/coma): Lokale dateibasierte Jobkoordination und Prozessstart/-status für Agenten; ergänzt WorkflowHookers Lebenszyklusprüfungen.
 
 ## Codex-Kontext nach Komprimierung
 

@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VENDOR = ROOT / "vendor"
-PIN_RE = re.compile(r"hook-master @ git\+https://github\.com/ellmos-ai/hook-master\.git@([0-9a-f]{40})")
+PIN_RE = re.compile(r"hook-master @ git\+https://github\.com/open201miles/hook-master\.git@([0-9a-f]{40})")
 
 
 def pinned_sha() -> str:
@@ -27,7 +27,7 @@ def pinned_sha() -> str:
 
 def main() -> None:
     sha = pinned_sha()
-    url = f"https://codeload.github.com/ellmos-ai/hook-master/tar.gz/{sha}"
+    url = f"https://codeload.github.com/open201miles/hook-master/tar.gz/{sha}"
     with urllib.request.urlopen(url, timeout=60) as resp:
         archive = tarfile.open(fileobj=io.BytesIO(resp.read()), mode="r:gz")
     target = VENDOR / "hook_master"
