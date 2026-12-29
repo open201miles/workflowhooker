@@ -102,7 +102,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "hook-run", help="stdin-JSON lesen, Claude-Code-Hook-Output schreiben"
     )
     p_hook.add_argument(
-        "event", choices=["PreToolUse", "PostToolUse", "Stop", "PreCompact", "UserPromptSubmit", "SessionStart"]
+        "event", choices=["PreToolUse", "PostToolUse", "PostToolUseFailure", "Stop", "PreCompact", "UserPromptSubmit", "SessionStart"]
     )
     p_hook.add_argument(
         "--provider",
@@ -329,10 +329,10 @@ def _cmd_hook_run(args) -> int:
     # wird jetzt zusaetzlich ausgewertet.)
     payload, payload_reliable = _read_stdin_json_checked()
 
-    if args.event == "PostToolUse":
+    if args.event in ("PostToolUse", "PostToolUseFailure"):
         # Nur die Restzeit des Laufs: braucht weder Konfiguration noch State und
         # zaehlt nicht gegen das Meldungsbudget.
-        output = build_countdown_output(args.provider)
+        output = build_countdown_output(args.provider, args.event)
         if output is not None:
             print(json.dumps(output, ensure_ascii=True))
         return 0
@@ -662,7 +662,7 @@ def _read_stdin_json_checked() -> tuple[dict, bool]:
         return {}, False
     try:
         payload = json.loads(raw)
-    except json.JSONDecodeError:
+    except (ValueError, RecursionError):  # auch zu tief verschachtelt oder zu lange Zahl
         return {}, False
     if not isinstance(payload, dict):
         return {}, False

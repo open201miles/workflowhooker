@@ -35,7 +35,10 @@ class KimiProvider(BaseKimiProvider):
     def countdown_snippet(
         self, python_executable: str = "python", module: str = "workflowhooker"
     ) -> dict[str, Any]:
-        """Explicit opt-in: remaining time of this run after each tool result."""
+        """Explicit opt-in: remaining time of this run after each successful tool call.
+
+        Kimi only observes ``PostToolUseFailure``; its output does not reach the model.
+        """
         self.validate_command(python_executable, self.default_timeout)
         cmd = f"{python_executable} -m {module} hook-run PostToolUse --provider kimi"
         return {"hooks": [self.format_hook("PostToolUse", cmd, timeout=self.default_timeout)]}

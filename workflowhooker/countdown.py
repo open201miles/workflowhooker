@@ -1,4 +1,4 @@
-"""Remaining time of the run this agent belongs to, as one line after each tool result.
+"""Remaining time of the run this agent belongs to, as one line after a tool call.
 
 A model has no clock of its own. Whoever starts an agent with a time limit can write that limit
 to a small ``countdown.v1`` file and pass its id in ``COUNTDOWN_ID``. The format belongs to
@@ -98,14 +98,14 @@ def limit_line(environ: Mapping[str, str] | None = None) -> str | None:
     return f"\u23f3 {label}: noch {clock(found.left_ms)}"
 
 
-def build_output(provider: str) -> dict | None:
-    """Hook answer for ``PostToolUse`` in the form each host adds to the model's context."""
+def build_output(provider: str, event: str = "PostToolUse") -> dict | None:
+    """Hook answer after a tool call in the form each host adds to the model's context."""
     line = limit_line()
     if line is None:
         return None
     if provider == "kimi":
         return {"hookSpecificOutput": {"appendToolOutput": line}}
-    return {"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": line}}
+    return {"hookSpecificOutput": {"hookEventName": event, "additionalContext": line}}
 
 
 def _load(path: Path) -> bytes:

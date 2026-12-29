@@ -1,3 +1,4 @@
+import io
 import json
 import os
 import subprocess
@@ -59,6 +60,22 @@ def test_every_host_gets_the_line_in_its_own_field(folder, capsys, provider, key
     assert line.startswith("\u23f3 Deine Zeitgrenze (review): noch 4:5")
 
 
+def test_failed_calls_name_their_own_event(folder, capsys):
+    write(folder)
+    assert main(["hook-run", "PostToolUseFailure"]) == 0
+    output = json.loads(capsys.readouterr().out)["hookSpecificOutput"]
+    assert output["hookEventName"] == "PostToolUseFailure" and "Zeitgrenze" in output["additionalContext"]
+
+
+@pytest.mark.parametrize("payload", ["[" * 100_000, '{"n": ' + "9" * 5000 + "}"], ids=["nested", "number"])
+def test_unreadable_payload_does_not_matter(folder, capsys, monkeypatch, payload):
+    write(folder)
+    monkeypatch.setattr(sys, "stdin", io.StringIO(payload))
+    assert main(["hook-run", "PostToolUse"]) == 0
+    out, err = capsys.readouterr()
+    assert "Zeitgrenze" in out and err == ""
+
+
 def test_paused_and_expired(folder):
     write(folder, ends_at=None, remaining_ms=61_000)
     assert countdown.limit_line() == "\u23f8\ufe0f Deine Zeitgrenze (review): angehalten, noch 1:01"
@@ -102,13 +119,15 @@ def test_no_message_budget_state_file_or_configuration_is_involved(folder, tmp_p
     assert not state.exists()
 
 
-@pytest.mark.parametrize("provider", ["claude", "codex", "kimi"])
-def test_snippet_registers_only_this_event(capsys, provider):
+@pytest.mark.parametrize("provider, expected", [
+    ("claude", ["PostToolUse", "PostToolUseFailure"]), ("codex", ["PostToolUse"]), ("kimi", ["PostToolUse"])])
+def test_snippet_registers_only_these_events(capsys, provider, expected):
     assert main(["install-snippet", "--provider", provider, "--variant", "countdown"]) == 0
     hooks = json.loads(capsys.readouterr().out)["hooks"]
     events = [hook["event"] for hook in hooks] if provider == "kimi" else list(hooks)
-    assert events == ["PostToolUse"]
-    assert f"hook-run PostToolUse --provider {provider}" in json.dumps(hooks)
+    assert events == expected
+    for event in expected:
+        assert f"hook-run {event} --provider {provider}" in json.dumps(hooks)
     assert "matcher" not in json.dumps(hooks)
     # The default snippet stays as it was.
     assert main(["install-snippet", "--provider", provider]) == 0

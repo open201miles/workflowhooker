@@ -23,7 +23,7 @@ explicitly enabled.
 - Provider adapters for Claude Code, Codex CLI, Kimi Code CLI, Git, and manual
   execution.
 - Per-session message budgets, cooldowns, and idle self-disabling.
-- An opt-in hook that shows the remaining time of a run with a time limit after each tool result.
+- An opt-in hook that shows the remaining time of a run with a time limit after each tool call.
 - An opt-in action guard whose failures deny only the matched critical file
   action, independently of advisory budgets.
 - An opt-in completion gate that requests exactly one evidenced rework round
@@ -301,7 +301,7 @@ the installed Codex version; unit tests alone are not runtime acceptance.
 ## Remaining time of a run
 
 A model has no clock of its own. If the program that starts an agent sets a time limit, this hook tells the model
-after every tool result how much of it is left, for example `⏳ Deine Zeitgrenze (review): noch 4:12` ("your time
+after every tool call how much of it is left, for example `⏳ Deine Zeitgrenze (review): noch 4:12` ("your time
 limit: 4:12 left"; hook messages are German).
 
 ```shell
@@ -313,6 +313,8 @@ python -m workflowhooker install-snippet --provider claude --variant countdown
 - The starting program writes a small `countdown.v1` file and passes its id in `COUNTDOWN_ID`. The
   [scheduler](https://github.com/open201miles/201miles-scheduler) does this for jobs with a time limit and owns the
   format (`docs/countdown.md`). Files are read from `COUNTDOWN_DIR` or `~/.countdowns`.
+- Claude Code and Codex show the line after failed calls too. Kimi shows it only after successful ones, because its
+  hooks for failed calls cannot add anything to the context.
 - Without `COUNTDOWN_ID`, or with an unreadable file, the hook stays silent. Countdowns of other runs are never shown.
 - The hook starts Python once per tool call, about 0.4 seconds on the Windows laptop it was measured on. Install it only
   where agents run with a limit.

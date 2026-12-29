@@ -6,12 +6,15 @@ All notable public changes are documented in this file.
 
 ### Added
 
-- `hook-run PostToolUse` and `install-snippet --variant countdown` (Claude Code, Codex, Kimi): after each tool result the
+- `hook-run PostToolUse` and `install-snippet --variant countdown` (Claude Code, Codex, Kimi): after each tool call the
   model sees how much of its time limit is left. The starting program passes the limit as a `countdown.v1` file through
   `COUNTDOWN_ID`. Opt-in; silent without that variable. Existing snippets and the plugin are unchanged.
+  Claude Code gets the line after failed calls through `PostToolUseFailure`; Kimi shows it only after successful calls.
 
 ### Fixed
 
+- `hook-run` no longer ends with a traceback when the hook payload is nested too deeply or holds an overlong number. It
+  treats the payload as unreadable, as it already did for broken JSON.
 - Codex on Windows: generated `commandWindows` entries now keep the native exit code. The `hook-master` pin moves from
   `75e1aef` to `b9e15ec` (`fix(codex): keep native exit code in Windows commandWindows`), and `vendor/hook_master` is
   re-vendored at that commit. Before, PowerShell reported every non-zero exit as 1, so an exit-code block such as
