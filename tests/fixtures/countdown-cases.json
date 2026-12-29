@@ -1,0 +1,622 @@
+{
+ "schema": "countdown-cases.v1",
+ "valid": [
+  {
+   "title": "one hour left",
+   "now": "2026-12-29T14:00:00.000Z",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null
+   },
+   "state": "running",
+   "left_ms": 3600000,
+   "clock": "1:00:00"
+  },
+  {
+   "title": "rounds down to full seconds",
+   "now": "2026-12-29T14:00:00.000Z",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T14:04:12.999Z",
+    "remaining_ms": null
+   },
+   "state": "running",
+   "left_ms": 252999,
+   "clock": "4:12"
+  },
+  {
+   "title": "less than a second is still running",
+   "now": "2026-12-29T14:00:00.000Z",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T14:00:00.001Z",
+    "remaining_ms": null
+   },
+   "state": "running",
+   "left_ms": 1,
+   "clock": "0:00"
+  },
+  {
+   "title": "the end itself is expired",
+   "now": "2026-12-29T14:00:00.000Z",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T14:00:00.000Z",
+    "remaining_ms": null
+   },
+   "state": "expired",
+   "left_ms": 0,
+   "clock": "0:00"
+  },
+  {
+   "title": "long expired never turns negative",
+   "now": "2026-12-29T14:00:00.000Z",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-28T14:00:00.000Z",
+    "remaining_ms": null
+   },
+   "state": "expired",
+   "left_ms": 0,
+   "clock": "0:00"
+  },
+  {
+   "title": "paused keeps its remaining time",
+   "now": "2026-12-29T14:00:00.000Z",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": null,
+    "remaining_ms": 90500
+   },
+   "state": "paused",
+   "left_ms": 90500,
+   "clock": "1:30"
+  },
+  {
+   "title": "paused at zero",
+   "now": "2026-12-29T14:00:00.000Z",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": null,
+    "remaining_ms": 0
+   },
+   "state": "paused",
+   "left_ms": 0,
+   "clock": "0:00"
+  },
+  {
+   "title": "more than a day in hours",
+   "now": "2026-12-29T14:00:00.000Z",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-31T15:00:05.000Z",
+    "remaining_ms": null
+   },
+   "state": "running",
+   "left_ms": 176405000,
+   "clock": "49:00:05"
+  },
+  {
+   "title": "start of summer time in Berlin does not matter",
+   "now": "2026-03-29T00:30:00.000Z",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-03-29T01:30:00.000Z",
+    "remaining_ms": null
+   },
+   "state": "running",
+   "left_ms": 3600000,
+   "clock": "1:00:00"
+  },
+  {
+   "title": "end of summer time in Berlin does not matter",
+   "now": "2026-10-25T00:30:00.000Z",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-10-25T01:30:00.000Z",
+    "remaining_ms": null
+   },
+   "state": "running",
+   "left_ms": 3600000,
+   "clock": "1:00:00"
+  },
+  {
+   "title": "leap day",
+   "now": "2028-02-28T23:59:59.000Z",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2028-02-29T00:00:00.000Z",
+    "remaining_ms": null
+   },
+   "state": "running",
+   "left_ms": 1000,
+   "clock": "0:01"
+  },
+  {
+   "title": "unknown fields are ignored",
+   "now": "2026-12-29T14:00:00.000Z",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null,
+    "note": "later version"
+   },
+   "state": "running",
+   "left_ms": 3600000,
+   "clock": "1:00:00"
+  },
+  {
+   "title": "fixed with owner and other scripts",
+   "now": "2026-12-29T14:00:00.000Z",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "Pr\u00fcfung \u533b",
+    "owner": "session 7",
+    "fixed": true,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null
+   },
+   "state": "running",
+   "left_ms": 3600000,
+   "clock": "1:00:00"
+  },
+  {
+   "title": "200 characters outside the basic plane",
+   "now": "2026-12-29T14:00:00.000Z",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null
+   },
+   "state": "running",
+   "left_ms": 3600000,
+   "clock": "1:00:00"
+  },
+  {
+   "title": "last year that is allowed",
+   "now": "2999-12-31T23:59:58.000Z",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2999-12-31T23:59:59.999Z",
+    "remaining_ms": null
+   },
+   "state": "running",
+   "left_ms": 1999,
+   "clock": "0:01"
+  }
+ ],
+ "invalid": [
+  {
+   "title": "not an object",
+   "file": [
+    1
+   ]
+  },
+  {
+   "title": "other schema",
+   "file": {
+    "schema": "countdown.v2",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "missing id",
+   "file": {
+    "schema": "countdown.v1",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "id with a path",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "../x",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "upper case id",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "A1",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "empty id",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "id too long",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "empty name",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "name with a line break",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "a\nb",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "name too long",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "owner missing",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "fixed is not a boolean",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": 0,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "neither end nor remaining",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": null,
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "both end and remaining",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": 1
+   }
+  },
+  {
+   "title": "end without time zone",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "end with an offset",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000+00:00",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "end without milliseconds",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "day that does not exist",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-02-30T15:00:00.000Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "hour 24",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T24:00:00.000Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "leap second",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-31T23:59:60.000Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "negative remaining",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": null,
+    "remaining_ms": -1
+   }
+  },
+  {
+   "title": "fractional remaining",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": null,
+    "remaining_ms": 1.5
+   }
+  },
+  {
+   "title": "remaining as text",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": null,
+    "remaining_ms": "5"
+   }
+  },
+  {
+   "title": "remaining above 366 days",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": null,
+    "remaining_ms": 31622400001
+   }
+  },
+  {
+   "title": "end without remaining_ms",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z"
+   }
+  },
+  {
+   "title": "paused without ends_at",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "remaining_ms": 5000
+   }
+  },
+  {
+   "title": "year before 2000",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "1999-12-31T23:59:59.999Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "year after 2999",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "3000-01-01T00:00:00.000Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "201 characters outside the basic plane",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "lone surrogate",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "a\ud800b",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "line separator",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "a\u2028b",
+    "owner": "",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null
+   }
+  },
+  {
+   "title": "control character above 127",
+   "file": {
+    "schema": "countdown.v1",
+    "id": "a1b2",
+    "name": "review",
+    "owner": "a\u0085b",
+    "fixed": false,
+    "ends_at": "2026-12-29T15:00:00.000Z",
+    "remaining_ms": null
+   }
+  }
+ ]
+}
