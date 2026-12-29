@@ -37,6 +37,7 @@ from .candidates import (
 from .checks import CHECK_REGISTRY, CheckRunner
 from .compaction import build_compaction_output
 from .config import Config, load_config
+from .countdown import build_output as build_countdown_output
 from .decisions import Decision, EvidenceState, GateResult, HookSurface
 from .baseline import take_snapshot
 from .gates import evaluate_action_guard, evaluate_scope_paths, evaluate_stop_gate
@@ -101,7 +102,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "hook-run", help="stdin-JSON lesen, Claude-Code-Hook-Output schreiben"
     )
     p_hook.add_argument(
-        "event", choices=["PreToolUse", "Stop", "PreCompact", "UserPromptSubmit", "SessionStart"]
+        "event", choices=["PreToolUse", "PostToolUse", "Stop", "PreCompact", "UserPromptSubmit", "SessionStart"]
     )
     p_hook.add_argument(
         "--provider",
@@ -164,9 +165,9 @@ def _build_parser() -> argparse.ArgumentParser:
     p_install.add_argument("--out", type=Path, default=None)
     p_install.add_argument(
         "--variant",
-        choices=["default", "action-guard", "session-start", "compaction"],
+        choices=["default", "action-guard", "session-start", "compaction", "countdown"],
         default="default",
-        help="Default-Hinweise oder separater Opt-in-PreToolUse-Guard",
+        help="Default-Hinweise oder eine getrennte Opt-in-Variante",
     )
     p_install.add_argument(
         "--shadow", action="store_true", help="Nur opt-in S4-Lifecycle-Shadow-Handler ausgeben"
@@ -327,6 +328,14 @@ def _cmd_hook_run(args) -> int:
     # Prozess an ungelesenem stdin haengt -- das Konsumieren bleibt, der Inhalt
     # wird jetzt zusaetzlich ausgewertet.)
     payload, payload_reliable = _read_stdin_json_checked()
+
+    if args.event == "PostToolUse":
+        # Nur die Restzeit des Laufs: braucht weder Konfiguration noch State und
+        # zaehlt nicht gegen das Meldungsbudget.
+        output = build_countdown_output(args.provider)
+        if output is not None:
+            print(json.dumps(output, ensure_ascii=True))
+        return 0
 
     try:
         config = load_config(args.config)
@@ -691,6 +700,12 @@ def _cmd_install_snippet(args) -> int:
         builder = getattr(provider, "compaction_snippet", None)
         if builder is None:
             print("Komprimierungshinweis ist nur für codex verfügbar.", file=sys.stderr)
+            return 2
+        snippet = builder()
+    elif args.variant == "countdown":
+        builder = getattr(provider, "countdown_snippet", None)
+        if builder is None:
+            print("Restzeit-Snippet ist nur für claude, codex und kimi verfügbar.", file=sys.stderr)
             return 2
         snippet = builder()
     elif args.variant == "session-start":

@@ -16,6 +16,7 @@ bis Prüfungen ausdrücklich aktiviert werden.
 - Zustandsquellen für Dateien, Git und Task-Pläne.
 - Provider für Claude Code, Codex CLI, Kimi Code CLI, Git und manuelle Aufrufe.
 - Sitzungsbudgets, Cooldowns und selbstständige Deaktivierung inaktiver Checks.
+- Optionaler Hook, der bei Läufen mit Zeitgrenze nach jedem Werkzeugergebnis die Restzeit zeigt.
 - Optionaler Aktionsguard: Ein technischer Guard-Ausfall sperrt nur die
   betroffene kritische Dateiaktion und bleibt unabhängig vom Hinweisbudget.
 - Optionales Abschluss-Gate: genau eine belegte Nacharbeitsrunde, danach eine
@@ -271,6 +272,27 @@ spätere Komprimierungsmeldung. Ungültige Eingaben bleiben stumm. Zur Rücknahm
 Option ausschalten oder nur diese Registrierung entfernen. Manuelle und
 automatische Komprimierung müssen mit der installierten Codex-Version separat
 abgenommen werden; Unit-Tests ersetzen diesen Nachweis nicht.
+
+## Restzeit eines Laufs
+
+Ein Modell hat keine eigene Uhr. Setzt das startende Programm eine Zeitgrenze, sagt dieser Hook dem Modell nach jedem
+Werkzeugergebnis, wie viel davon übrig ist, zum Beispiel `⏳ Deine Zeitgrenze (review): noch 4:12`.
+
+```shell
+python -m workflowhooker install-snippet --provider claude --variant countdown
+```
+
+- Verfügbar für `claude`, `codex` und `kimi`. Er braucht keine Konfigurationsdatei, schreibt keinen Zustand und zählt
+  nicht gegen das Hinweisbudget. Im Claude-Code-Plugin ist er nicht enthalten.
+- Das startende Programm schreibt eine kleine `countdown.v1`-Datei und übergibt deren Kennung in `COUNTDOWN_ID`. Der
+  [Scheduler](https://github.com/open201miles/201miles-scheduler) macht das bei Aufträgen mit Zeitgrenze; dort ist auch
+  das Format beschrieben (`docs/countdown.md`). Gelesen wird aus `COUNTDOWN_DIR` oder `~/.countdowns`.
+- Ohne `COUNTDOWN_ID` oder bei unlesbarer Datei bleibt der Hook still. Countdowns anderer Läufe zeigt er nie.
+- Der Hook startet je Werkzeugaufruf einmal Python, gemessen etwa 0,4 Sekunden auf einem Windows-Laptop. Nur dort
+  eintragen, wo Agenten mit Zeitgrenze laufen.
+- Er informiert nur. Durchsetzen muss die Grenze das Programm, das sie gesetzt hat.
+- In einem echten Claude-Code-Lauf geprüft. Für Codex und Kimi folgt die Ausgabe deren Dokumentation und Quelltext, ein
+  echter Lauf steht noch aus. Codex führt einen neuen Hook erst aus, nachdem du ihn unter `/hooks` geprüft hast.
 
 ## Gemeinsamer Kern und optionale Funktionen
 

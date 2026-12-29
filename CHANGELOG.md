@@ -4,6 +4,12 @@ All notable public changes are documented in this file.
 
 ## Unreleased
 
+### Added
+
+- `hook-run PostToolUse` and `install-snippet --variant countdown` (Claude Code, Codex, Kimi): after each tool result the
+  model sees how much of its time limit is left. The starting program passes the limit as a `countdown.v1` file through
+  `COUNTDOWN_ID`. Opt-in; silent without that variable. Existing snippets and the plugin are unchanged.
+
 ### Fixed
 
 - Codex on Windows: generated `commandWindows` entries now keep the native exit code. The `hook-master` pin moves from

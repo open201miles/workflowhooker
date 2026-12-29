@@ -53,6 +53,17 @@ class ClaudeProvider(BaseClaudeProvider):
             provider_arg=True,
         )
 
+    def countdown_snippet(
+        self, python_executable: str = "python", module: str = "workflowhooker"
+    ) -> dict[str, Any]:
+        """Explicit opt-in: remaining time of this run after each tool result."""
+        return super().hook_snippet(
+            python_executable=python_executable,
+            module=module,
+            events=("PostToolUse",),
+            provider_arg=True,
+        )
+
     def pretooluse_blocker_snippet(
         self, python_executable: str = "python", module: str = "workflowhooker"
     ) -> dict[str, Any]:
